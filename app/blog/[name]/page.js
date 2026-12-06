@@ -3,6 +3,19 @@ import { notFound } from 'next/navigation';
 import { buildPageMetadata } from '@/lib/seo/site';
 import { getAllPosts, getPostBySlug } from '@/lib/blog';
 import { formatPostDate } from '@/lib/formatPostDate';
+import parse, { attributesToProps, domToReact } from 'html-react-parser';
+
+function renderPostBody(html) {
+	const options = {
+		replace(node) {
+			if (node.name === 'h1') {
+				// Imported articles can contain their own title; the page header supplies the H1.
+				return <h2 {...attributesToProps(node.attribs)}>{domToReact(node.children, options)}</h2>;
+			}
+		},
+	};
+	return parse(html, options);
+}
 
 // Posts are plain files in content/blog, so every page is prerendered at build time.
 export const dynamic = 'force-static';
@@ -28,6 +41,7 @@ export async function generateMetadata({ params }) {
 		keywords,
 		image: item.coverImage || '/og.png',
 		type: 'article',
+		localized: false,
 	});
 }
 
@@ -137,8 +151,9 @@ export default function Page({ params }) {
 									<div className="post-body text-base-content">
 										<div
 											className="post-content prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none text-base-content"
-											dangerouslySetInnerHTML={{ __html: section.html }}
-										/>
+										>
+											{renderPostBody(section.html)}
+										</div>
 									</div>
 								</div>
 							)}

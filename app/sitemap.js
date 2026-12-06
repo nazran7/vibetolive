@@ -8,12 +8,10 @@ import {
 } from '@/lib/seo/site';
 
 const staticPaths = ['/', '/about', '/services', '/case-studies'];
-const now = new Date();
 
 function localizedEntry(path, locale, priority, changeFrequency = 'weekly') {
 	return {
 		url: getAbsoluteUrl(path, locale),
-		lastModified: now,
 		changeFrequency,
 		priority,
 		alternates: {
@@ -44,7 +42,6 @@ export default function sitemap() {
 		...localizedStaticEntries,
 		{
 			url: getAbsoluteUrl('/blog', DEFAULT_LOCALE),
-			lastModified: now,
 			changeFrequency: 'weekly',
 			priority: 0.7,
 		},

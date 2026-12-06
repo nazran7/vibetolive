@@ -29,6 +29,7 @@ export default function HomePageContent({ dict, langName }) {
 			<Hero
 				locale={dict.Hero}
 				CTALocale={dict.CTAButton}
+				reviewHref={langName === 'en' ? '/production-review?from=home' : undefined}
 			/>
 			<IsThisYou
 				locale={dict.IsThisYou}
@@ -56,6 +57,7 @@ export default function HomePageContent({ dict, langName }) {
 			<Cta
 				locale={dict.CTA}
 				CTALocale={dict.CTAButton}
+				reviewHref={langName === 'en' ? '/production-review?from=home' : undefined}
 			/>
 		</div>
 	);

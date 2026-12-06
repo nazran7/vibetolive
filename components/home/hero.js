@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 import { useEffect, useState } from 'react';
-export default function Hero({ locale, CTALocale }) {
+export default function Hero({ locale, CTALocale, reviewHref = 'https://tally.so/r/mVry2j' }) {
 	const [tilt, setTilt] = useState(45);
 	const [duration, setDuration] = useState(0.8);
 	const [theme, setTheme] = useState("corporate");
@@ -73,8 +73,9 @@ export default function Hero({ locale, CTALocale }) {
 						<a
 							title='free 30-minute production review'
 							className='btn btn-sm md:btn-md btn-base rounded-full'
-							target='_blank'
-							href='https://tally.so/r/mVry2j'
+							target={reviewHref.startsWith('/') ? undefined : '_blank'}
+							rel={reviewHref.startsWith('/') ? undefined : 'noopener noreferrer'}
+							href={reviewHref}
 						>
 							{CTALocale.btn2}
 						</a>

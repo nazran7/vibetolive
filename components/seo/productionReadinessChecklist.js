@@ -11,7 +11,7 @@ import {
 	MdWarning,
 	MdHelpCenter,
 } from 'react-icons/md';
-import { getHrefForLocale, TALLY_FORM_URL } from '@/lib/seo/site';
+import { getHrefForLocale } from '@/lib/seo/site';
 
 const AI_BUILDERS = [
 	'Lovable',
@@ -525,11 +525,11 @@ export default function ProductionReadinessChecklistPage({ langName = 'en', seoD
 						Windsurf, Base44, or another AI-assisted workflow.
 					</p>
 					<div className='flex flex-col sm:flex-row gap-4 justify-center items-center mb-16'>
-						<a href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer' className='btn btn-wide btn-primary rounded-full hover:scale-105 transition-all text-primary-content font-bold shadow-lg shadow-primary/20'>
+						<a href='/production-review?from=checklist' className='btn btn-wide btn-primary rounded-full hover:scale-105 transition-all text-primary-content font-bold shadow-lg shadow-primary/20'>
 							Check My App Readiness
 						</a>
-						<a href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer' className='btn btn-wide btn-outline rounded-full hover:bg-base-content hover:text-base-100 transition-all font-semibold'>
-							Request a Production Review
+						<a href='/blog/security-gaps-in-ai-generated-code' className='btn btn-wide btn-outline rounded-full hover:bg-base-content hover:text-base-100 transition-all font-semibold'>
+							Read the Security Checklist
 						</a>
 					</div>
 				</motion.div>
@@ -773,11 +773,11 @@ export default function ProductionReadinessChecklistPage({ langName = 'en', seoD
 						help you decide what needs to be fixed before real users arrive.
 					</p>
 					<div className='flex flex-col sm:flex-row gap-4 justify-center items-center mb-6'>
-						<a href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer' className='btn btn-wide btn-primary rounded-full hover:scale-105 transition-all font-bold shadow-lg'>
+						<a href='/production-review?from=checklist' className='btn btn-wide btn-primary rounded-full hover:scale-105 transition-all font-bold shadow-lg'>
 							Check My App Readiness
 						</a>
-						<a href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer' className='btn btn-wide btn-outline rounded-full font-semibold hover:bg-base-content hover:text-base-100'>
-							Request a Production Review
+						<a href='/freelancer-to-finish-vibe-coded-app' className='btn btn-wide btn-outline rounded-full font-semibold hover:bg-base-content hover:text-base-100'>
+							Get Help Fixing Your App
 						</a>
 					</div>
 					<p className='text-xs text-base-content/50'>

@@ -1,7 +1,9 @@
 'use client';
 import { motion } from 'framer-motion';
 
-export default function Cta({ locale, CTALocale }) {
+export default function Cta({ locale, CTALocale, reviewHref = 'https://tally.so/r/mVry2j' }) {
+	const target = reviewHref.startsWith('/') ? undefined : '_blank';
+	const rel = target ? 'noopener noreferrer' : undefined;
 	return (
 		<section
 			id='feature'
@@ -25,16 +27,18 @@ export default function Cta({ locale, CTALocale }) {
 						<a
 							title='get started with VibeToLive'
 							className='btn btn-sm md:btn-md btn-base border-none hover:ring-1 ring-base-content text-base-100 hover:text-base-content bg-base-content hover:bg-base-100 rounded-full'
-							target='_blank'
-							href='https://tally.so/r/mVry2j'
+							target={target}
+							rel={rel}
+							href={reviewHref}
 						>
 							{CTALocale.btn1}
 						</a>
 						<a
 							title='free 30-minute production review'
 							className='btn btn-sm md:btn-md btn-base rounded-full'
-							target='_blank'
-							href='https://tally.so/r/mVry2j'
+							target={target}
+							rel={rel}
+							href={reviewHref}
 						>
 							{CTALocale.btn2}
 						</a>

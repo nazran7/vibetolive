@@ -23,7 +23,8 @@ import {
 	MdHelpCenter,
 	MdOutlineFeaturedPlayList,
 } from 'react-icons/md';
-import { getHrefForLocale, TALLY_FORM_URL } from '@/lib/seo/site';
+import { getHrefForLocale } from '@/lib/seo/site';
+import VizmentCaseStudy from './vizmentCaseStudy';
 import SeoPricing from '@/components/seo/pricing';
 
 const LOVABLE_STACK = [
@@ -350,36 +351,35 @@ export default function FromLovableToProductionPage({ langName = 'en', seoData }
 					className='text-center max-w-4xl'
 				>
 					<h1 className='font-bold text-4xl md:text-6xl lg:text-7xl bg-gradient-to-r from-base-content from-50% to-[#9c9c9c] text-center bg-clip-text text-transparent !leading-[1.2em] mb-6 tracking-tight'>
-						From Lovable to Production
+						{seoData.heroTitle}
 					</h1>
 
 					<h2 className='text-2xl md:text-3xl text-primary font-bold mb-6'>
-						Can you launch a Lovable-built app in production?
+						A Lovable agency for apps with a launch deadline
 					</h2>
 
 					<p className='text-lg md:text-xl text-base-content/80 mb-6 max-w-3xl mx-auto leading-relaxed'>
-						Yes. A Lovable-built app can become a real production product, but it should be reviewed before real users,
-						payments, private data, or customer accounts are involved. Lovable is strong for quickly building working app
-						demos, but production usually requires extra work around Supabase security, authentication, environment variables,
-						deployment configuration, monitoring, payment flows, and database permissions.
+						Already have a working Lovable app? Hire a developer to fix the launch blockers in your existing project.
+						We review Supabase permissions, login, payments, and deployment, then scope the work needed for real users.
 					</p>
 
 					<p className='text-base md:text-lg text-base-content/70 mb-10 max-w-2xl mx-auto'>
-						VibeToLive helps founders move Lovable apps from preview mode to production without rebuilding the entire product.
+						Share a preview or repository link, the issue holding you up, and your launch date.
+						We agree on what needs fixing and what you’ll get at handoff before work begins.
 					</p>
 
 					<div className='flex flex-col sm:flex-row gap-4 justify-center items-center mb-16'>
 						<a
-							href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer'
+							href='/production-review?from=lovable'
 							className='btn btn-wide btn-primary rounded-full hover:scale-105 transition-all text-primary-content font-bold shadow-lg shadow-primary/20'
 						>
-							Launch My Lovable App
+							Book a Free Production Review
 						</a>
 						<a
-							href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer'
+							href='#vizment'
 							className='btn btn-wide btn-outline rounded-full hover:bg-base-content hover:text-base-100 transition-all font-semibold'
 						>
-							Request a Lovable App Review
+							See a Client Repair
 						</a>
 					</div>
 				</motion.div>
@@ -698,7 +698,7 @@ export default function FromLovableToProductionPage({ langName = 'en', seoData }
 				</div>
 			</section>
 
-			<SeoPricing />
+			<SeoPricing inquiryHref='/production-review?from=lovable' />
 
 			{/* Audience */}
 			<section className='relative z-10 py-10 max-w-6xl mx-auto'>
@@ -862,6 +862,8 @@ export default function FromLovableToProductionPage({ langName = 'en', seoData }
 				</div>
 			</section>
 
+			<VizmentCaseStudy summary />
+
 			{/* Final CTA */}
 			<section className='relative z-10 py-16 bg-gradient-to-b from-transparent to-base-200 rounded-3xl border border-base-content/5 p-8 text-center max-w-5xl mx-auto overflow-hidden'>
 				<div className='absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,0,182,0.05),transparent)] pointer-events-none' />
@@ -875,16 +877,16 @@ export default function FromLovableToProductionPage({ langName = 'en', seoData }
 					</p>
 					<div className='flex flex-col sm:flex-row gap-4 justify-center items-center mb-6'>
 						<a
-							href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer'
+							href='/production-review?from=lovable'
 							className='btn btn-wide btn-primary rounded-full hover:scale-105 transition-all font-bold shadow-lg'
 						>
-							Launch My Lovable App
+							Book a Free Production Review
 						</a>
 						<a
-							href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer'
+							href='/blog/from-lovable-to-production'
 							className='btn btn-wide btn-outline rounded-full font-semibold hover:bg-base-content hover:text-base-100'
 						>
-							Request a Lovable App Review
+							Read the Lovable Launch Guide
 						</a>
 					</div>
 					<p className='text-xs text-base-content/50'>
