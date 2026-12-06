@@ -62,6 +62,22 @@ export default function RootLayout({ children }) {
 		<html lang={htmlLang} dir={dir} className={fontClass}>
 			<body>
 				<script
+					dangerouslySetInnerHTML={{ __html: `
+						try {
+							const key = 'vibetolive:review-landing';
+							const now = Date.now();
+							const previous = JSON.parse(sessionStorage.getItem(key) || 'null');
+							const referrer = document.referrer && new URL(document.referrer);
+							const keep = previous && now - previous.lastSeen < 1800000 &&
+								(!referrer || referrer.origin === location.origin);
+							sessionStorage.setItem(key, JSON.stringify({
+								path: keep ? previous.path : location.pathname,
+								lastSeen: now,
+							}));
+						} catch {}
+					` }}
+				/>
+				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
 				/>

@@ -19,7 +19,8 @@ import {
 	MdCheckCircle,
 	MdHelpCenter,
 } from 'react-icons/md';
-import { getHrefForLocale, TALLY_FORM_URL } from '@/lib/seo/site';
+import { getHrefForLocale } from '@/lib/seo/site';
+import VizmentCaseStudy from './vizmentCaseStudy';
 import FinishPricing from '@/components/seo/finishPricing';
 
 const AI_BUILDERS = [
@@ -312,37 +313,35 @@ export default function FreelancerToFinishVibeCodedAppPage({ langName = 'en', se
 					className='text-center max-w-4xl'
 				>
 					<h1 className='font-bold text-4xl md:text-6xl lg:text-7xl bg-gradient-to-r from-base-content from-50% to-[#9c9c9c] text-center bg-clip-text text-transparent !leading-[1.2em] mb-6 tracking-tight'>
-						Freelancer to Finish Vibe-Coded App
+						{seoData.heroTitle}
 					</h1>
 
 					<h2 className='text-2xl md:text-3xl text-primary font-bold mb-6'>
-						Can you hire someone to finish a vibe-coded app?
+						App rescue for founders with a working prototype
 					</h2>
 
 					<p className='text-lg md:text-xl text-base-content/80 mb-6 max-w-3xl mx-auto leading-relaxed'>
-						Yes. A vibe-coded app can often be finished without rebuilding everything, but it usually needs
-						experienced engineering help before it is ready for real users. The remaining work often includes bug
-						fixing, backend cleanup, authentication, database permissions, payment flows, deployment, UI polish, QA,
-						and production hardening.
+						When uploads fail, results disappear, or paid features are exposed, we trace the problem through the
+						existing app and fix the parts standing between your prototype and real customers.
 					</p>
 
 					<p className='text-base md:text-lg text-base-content/70 mb-10 max-w-2xl mx-auto'>
-						VibeToLive helps founders finish apps built with Lovable, Bolt.new, V0, Cursor, Replit, ChatGPT, Claude,
-						Windsurf, Base44, and other AI-assisted workflows.
+						Bring a demo or repository link, a description of what’s broken, and your launch date. We’ll help you
+						decide which fixes can get you live and which work needs a separate scope.
 					</p>
 
 					<div className='flex flex-col sm:flex-row gap-4 justify-center items-center mb-16'>
 						<a
-							href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer'
+							href='/production-review?from=app-rescue'
 							className='btn btn-wide btn-primary rounded-full hover:scale-105 transition-all text-primary-content font-bold shadow-lg shadow-primary/20'
 						>
-							Finish My Vibe-Coded App
+							Book a Free Production Review
 						</a>
 						<a
-							href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer'
+							href='#vizment'
 							className='btn btn-wide btn-outline rounded-full hover:bg-base-content hover:text-base-100 transition-all font-semibold'
 						>
-							Request a Finish Review
+							See a Client Repair
 						</a>
 					</div>
 				</motion.div>
@@ -781,6 +780,8 @@ export default function FreelancerToFinishVibeCodedAppPage({ langName = 'en', se
 				</div>
 			</section>
 
+			<VizmentCaseStudy summary />
+
 			<section className='relative z-10 py-16 bg-gradient-to-b from-transparent to-base-200 rounded-3xl border border-base-content/5 p-8 text-center max-w-5xl mx-auto overflow-hidden'>
 				<div className='absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,0,182,0.05),transparent)] pointer-events-none' />
 				<div className='relative z-10 max-w-3xl mx-auto'>
@@ -793,16 +794,16 @@ export default function FreelancerToFinishVibeCodedAppPage({ langName = 'en', se
 					</p>
 					<div className='flex flex-col sm:flex-row gap-4 justify-center items-center mb-6'>
 						<a
-							href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer'
+							href='/production-review?from=app-rescue'
 							className='btn btn-wide btn-primary rounded-full hover:scale-105 transition-all font-bold shadow-lg'
 						>
-							Finish My Vibe-Coded App
+							Book a Free Production Review
 						</a>
 						<a
-							href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer'
+							href='/production-readiness-checklist'
 							className='btn btn-wide btn-outline rounded-full font-semibold hover:bg-base-content hover:text-base-100'
 						>
-							Request a Finish Review
+							See the Launch Checklist
 						</a>
 					</div>
 					<p className='text-xs text-base-content/50'>

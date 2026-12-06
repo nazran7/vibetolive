@@ -1,7 +1,8 @@
 import Cta from '@/components/home/cta';
 import RelatedGuides from '@/components/seo/relatedGuides';
+import VizmentCaseStudy from '@/components/seo/vizmentCaseStudy';
 import { getDictionary } from '@/lib/i18n';
-import { buildPageMetadata, isSupportedLocale, normalizeLocale } from '@/lib/seo/site';
+import { buildPageMetadata, DEFAULT_LOCALE, isSupportedLocale, normalizeLocale } from '@/lib/seo/site';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 
@@ -13,8 +14,9 @@ export async function generateMetadata({ params }) {
 		locale: langName,
 		path: '/case-studies',
 		title: `${dict.CaseStudies?.h1 || 'AI Prototype to Production Case Studies'} | VibeToLive.dev`,
-		description:
-			dict.CaseStudies?.intro ||
+		description: langName === DEFAULT_LOCALE
+			? 'See how VibeToLive fixed Excel processing, OpenAI API result parsing, and paid access in Vizment’s vibe-coded web app.'
+			: dict.CaseStudies?.intro ||
 			'See how VibeToLive.dev helps teams turn AI-generated prototypes into production-ready applications.',
 	});
 }
@@ -39,6 +41,8 @@ export default async function CaseStudiesPage({ params }) {
 						'Every AI prototype has potential. These stories show how VibeToLive.dev helps founders and small teams transform raw ideas into fully deployed, scalable products.'}
 				</p>
 			</section>
+
+			{langName === DEFAULT_LOCALE && <div className='mb-16'><VizmentCaseStudy /></div>}
 
 			<section className='flex flex-col gap-y-16 mb-32'>
 				{cases.map((item, index) => (
@@ -93,7 +97,11 @@ export default async function CaseStudiesPage({ params }) {
 
 			<RelatedGuides langName={langName} limit={6} />
 
-			<Cta locale={dict.CTA} CTALocale={dict.CTAButton} />
+			<Cta
+				locale={dict.CTA}
+				CTALocale={dict.CTAButton}
+				reviewHref={langName === DEFAULT_LOCALE ? '/production-review?from=case-studies' : undefined}
+			/>
 		</main>
 	);
 }

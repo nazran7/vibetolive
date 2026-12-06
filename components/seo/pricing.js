@@ -48,7 +48,8 @@ function PlanFeatures({ items }) {
 }
 
 /** Canonical pricing block for all SEO landing pages. */
-export default function SeoPricing() {
+export default function SeoPricing({ inquiryHref = TALLY_FORM_URL }) {
+	const inquiryTarget = inquiryHref === TALLY_FORM_URL ? '_blank' : undefined;
 	return (
 		<section
 			id='pricing'
@@ -81,7 +82,7 @@ export default function SeoPricing() {
 						<PlanFeatures items={VIBE_TO_LIVE_FEATURES} />
 					</div>
 					<a
-						href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer'
+						href={inquiryHref} target={inquiryTarget} rel={inquiryTarget ? 'noopener noreferrer' : undefined}
 						className='btn btn-primary rounded-full w-full font-bold'
 					>
 						Choose Plan
@@ -101,7 +102,7 @@ export default function SeoPricing() {
 						<PlanFeatures items={ADD_SOME_SPICE_FEATURES} />
 					</div>
 					<a
-						href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer'
+						href={inquiryHref} target={inquiryTarget} rel={inquiryTarget ? 'noopener noreferrer' : undefined}
 						className='btn btn-outline rounded-full w-full font-semibold hover:bg-base-content hover:text-base-100'
 					>
 						Choose Plan
@@ -121,7 +122,7 @@ export default function SeoPricing() {
 						<PlanFeatures items={KEEP_IT_ALIVE_FEATURES} />
 					</div>
 					<a
-						href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer'
+						href={inquiryHref} target={inquiryTarget} rel={inquiryTarget ? 'noopener noreferrer' : undefined}
 						className='btn btn-outline rounded-full w-full font-semibold hover:bg-base-content hover:text-base-100'
 					>
 						Choose Plan

@@ -6,6 +6,8 @@ const prioritySlugs = [
 	'ai-prototype-to-production',
 	'is-lovable-production-ready',
 	'from-lovable-to-production',
+	'freelancer-to-finish-vibe-coded-app',
+	'production-readiness-checklist',
 	'from-chatgpt-to-production',
 	'from-v0-to-production',
 	'from-bolt-to-production',
@@ -15,11 +17,9 @@ const prioritySlugs = [
 	'ai-app-security-audit',
 	'monitoring-for-ai-apps',
 	'prototype-deployment-service',
-	'freelancer-to-finish-vibe-coded-app',
 	'ai-app-cicd-setup',
 	'ai-app-builder-with-backend',
 	'security-risks-ai-generated-code',
-	'production-readiness-checklist',
 ];
 
 export default function RelatedGuides({ langName = defaultLocale, currentSlug, limit = 8 }) {

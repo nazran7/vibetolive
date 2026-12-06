@@ -36,7 +36,6 @@ import {
 	MdHelpCenter
 } from 'react-icons/md';
 import SeoPricing from '@/components/seo/pricing';
-import { TALLY_FORM_URL } from '@/lib/seo/site';
 
 // Tech Logos list helper
 const TECH_PARTNERS = [
@@ -148,20 +147,29 @@ export default function AiPrototypeToProductionPage({ seoData, dict, langName })
 					{/* Action Buttons */}
 					<div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
 						<a
-							href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer'
+							href='/production-review?from=prototype'
 							className="btn btn-wide btn-primary rounded-full hover:scale-105 transition-all text-primary-content font-bold shadow-lg shadow-primary/20"
 						>
-							Get Production Help
+							Book a Free Production Review
 						</a>
 						<a
-							href={TALLY_FORM_URL}
-							target='_blank'
-							rel='noopener noreferrer'
+							href='/case-studies#vizment'
 							className="btn btn-wide btn-outline rounded-full hover:bg-base-content hover:text-base-100 transition-all font-semibold"
 						>
-							Request an App Review
+							See What We Fixed for Vizment
 						</a>
 					</div>
+					<p className='max-w-3xl mx-auto text-base-content/80'>
+						Already have a working demo? Get{' '}
+						<a className='font-semibold text-primary underline' href='/from-lovable-to-production'>help launching a Lovable app</a>,
+						hire someone to{' '}
+						<a className='font-semibold text-primary underline' href='/freelancer-to-finish-vibe-coded-app'>fix your vibe-coded app</a>,
+						or run the{' '}
+						<a className='font-semibold text-primary underline' href='/production-readiness-checklist'>pre-launch checklist</a> yourself.
+					</p>
+					<p className='mt-3 text-base-content/70'>
+						If you’re still planning the release, see how to <a className='font-semibold text-primary underline' href='/vibe-coded-app-to-production'>take a vibe-coded app to production</a>.
+					</p>
 				</motion.div>
 
 				{/* Needs List */}
@@ -778,7 +786,7 @@ export default function AiPrototypeToProductionPage({ seoData, dict, langName })
 				</div>
 			</section>
 
-			<SeoPricing />
+			<SeoPricing inquiryHref='/production-review?from=prototype' />
 
 			{/* ================= FAQ SECTION ================= */}
 			<section className="relative z-10 py-16 max-w-4xl mx-auto">
@@ -838,16 +846,16 @@ export default function AiPrototypeToProductionPage({ seoData, dict, langName })
 					{/* CTAs */}
 					<div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
 						<a
-							href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer'
+							href='/production-review?from=prototype'
 							className="btn btn-wide btn-primary rounded-full hover:scale-105 transition-all text-primary-content font-bold shadow-lg"
 						>
-							Get Production Help
+							Book a Free Production Review
 						</a>
 						<a
-							href={TALLY_FORM_URL} target='_blank' rel='noopener noreferrer'
+							href='/ai-app-security-audit'
 							className="btn btn-wide btn-outline rounded-full font-semibold hover:bg-base-content hover:text-base-100"
 						>
-							Request an App Review
+							Explore the Security Audit
 						</a>
 					</div>
 
