@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
 		path: '/case-studies',
 		title: `${dict.CaseStudies?.h1 || 'AI Prototype to Production Case Studies'} | VibeToLive.dev`,
 		description: langName === DEFAULT_LOCALE
-			? 'See how VibeToLive fixed Excel processing, OpenAI API result parsing, and paid access in Vizment’s vibe-coded web app.'
+			? 'See how VibeToLive fixed Excel processing, OpenAI API result parsing, and paid access in VizMint’s vibe-coded web app.'
 			: dict.CaseStudies?.intro ||
 			'See how VibeToLive.dev helps teams turn AI-generated prototypes into production-ready applications.',
 	});

@@ -156,7 +156,7 @@ export default function AiPrototypeToProductionPage({ seoData, dict, langName })
 							href='/case-studies#vizment'
 							className="btn btn-wide btn-outline rounded-full hover:bg-base-content hover:text-base-100 transition-all font-semibold"
 						>
-							See What We Fixed for Vizment
+							See What We Fixed for VizMint
 						</a>
 					</div>
 					<p className='max-w-3xl mx-auto text-base-content/80'>

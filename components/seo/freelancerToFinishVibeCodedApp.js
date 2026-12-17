@@ -341,16 +341,18 @@ export default function FreelancerToFinishVibeCodedAppPage({ langName = 'en', se
 							href='#vizment'
 							className='btn btn-wide btn-outline rounded-full hover:bg-base-content hover:text-base-100 transition-all font-semibold'
 						>
-							See a Client Repair
+							See the VizMint Case Study
 						</a>
 					</div>
 				</motion.div>
+
+				<VizmentCaseStudy summary />
 
 				<motion.div
 					initial={{ opacity: 0, y: 30 }}
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.6, delay: 0.2 }}
-					className='w-full max-w-4xl bg-base-200 border border-base-content/10 p-6 md:p-8 rounded-2xl shadow-sm relative overflow-hidden'
+					className='mt-10 w-full max-w-4xl bg-base-200 border border-base-content/10 p-6 md:p-8 rounded-2xl shadow-sm relative overflow-hidden'
 				>
 					<div className='absolute right-0 top-0 w-24 h-24 bg-primary/5 rounded-full blur-2xl' />
 					<h3 className='text-xl md:text-2xl font-bold mb-6 flex items-center gap-2'>
@@ -779,8 +781,6 @@ export default function FreelancerToFinishVibeCodedAppPage({ langName = 'en', se
 					))}
 				</div>
 			</section>
-
-			<VizmentCaseStudy summary />
 
 			<section className='relative z-10 py-16 bg-gradient-to-b from-transparent to-base-200 rounded-3xl border border-base-content/5 p-8 text-center max-w-5xl mx-auto overflow-hidden'>
 				<div className='absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,0,182,0.05),transparent)] pointer-events-none' />

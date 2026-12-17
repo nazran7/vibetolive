@@ -9,6 +9,7 @@ const embedUrl = new URL(`/embed/${formId}?alignLeft=1&hideTitle=1`, tallyUrl);
 const reviewSources = {
 	home: '/',
 	lovable: '/from-lovable-to-production',
+	'lovable-guide': '/blog/from-lovable-to-production',
 	'app-rescue': '/freelancer-to-finish-vibe-coded-app',
 	prototype: '/ai-prototype-to-production',
 	security: '/ai-app-security-audit',
