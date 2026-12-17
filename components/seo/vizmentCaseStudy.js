@@ -1,7 +1,7 @@
 const repairs = [
 	{
 		title: 'Excel uploads and processing',
-		before: 'Vizment could not reliably process uploaded Excel files through its OpenAI API integration.',
+		before: 'VizMint could not reliably process uploaded Excel files through its OpenAI API integration.',
 		after: 'We repaired the upload and processing flow so the app could process Excel files again.',
 	},
 	{
@@ -21,23 +21,23 @@ export default function VizmentCaseStudy({ summary = false }) {
 		<section id='vizment' aria-labelledby='vizment-heading' className='mx-auto max-w-5xl border-y border-base-content/15 px-4 py-10 sm:px-0 md:py-14'>
 			<p className='mb-2 text-sm font-semibold uppercase text-primary'>Client case study</p>
 			<h2 id='vizment-heading' className='mb-4 text-2xl font-bold md:text-4xl'>
-				Vizment: Excel processing and paid access repaired
+				VizMint: Excel processing and paid access repaired
 			</h2>
 			{summary ? (
 				<>
 					<p className='max-w-3xl leading-relaxed text-base-content/80'>
-						Vizment had a working vibe-coded web app, but Excel processing through the OpenAI API was failing,
+						VizMint had a working vibe-coded web app, but Excel processing through the OpenAI API was failing,
 						results did not reach the user interface, and paid features could be accessed without a subscription.
 						VibeToLive fixed all three.
 					</p>
 					<a href='/case-studies#vizment' className='mt-4 inline-block font-semibold text-primary underline'>
-						Read what we fixed for Vizment
+						Read what we fixed for VizMint
 					</a>
 				</>
 			) : (
 				<>
 					<p className='max-w-3xl leading-relaxed text-base-content/80'>
-						Vizment is a vibe-coded web app that lets users upload Excel files for analysis. We worked on its
+						VizMint is a vibe-coded web app that lets users upload Excel files for analysis. We worked on its
 						existing app to restore the path from spreadsheet upload to usable results and fix access to paid features.
 					</p>
 					<dl className='my-6 grid gap-6 md:grid-cols-3'>
@@ -51,8 +51,13 @@ export default function VizmentCaseStudy({ summary = false }) {
 							</div>
 						))}
 					</dl>
+					<p className='mb-4 max-w-3xl text-base-content/80'>
+						If a core workflow is failing in your own prototype, see how our{' '}
+						<a href='/freelancer-to-finish-vibe-coded-app' className='font-semibold text-primary underline'>vibe-coded app rescue service</a>{' '}
+						scopes fixes around the app you already built.
+					</p>
 					<div className='flex flex-wrap gap-x-6 gap-y-3'>
-						<a href='https://vizment.com/' className='font-semibold text-primary underline'>Visit Vizment</a>
+						<a href='https://vizmint.com/' className='font-semibold text-primary underline'>Visit VizMint</a>
 						<a href='/production-review?from=case-studies' className='font-semibold text-primary underline'>Request a Free Production Review</a>
 					</div>
 				</>

@@ -248,7 +248,7 @@ export default function SEOPageComponent({
 						Start with the <a className='font-semibold text-primary underline' href='/production-readiness-checklist'>production readiness checklist</a>.
 						If a key workflow is still broken, see what our{' '}
 						<a className='font-semibold text-primary underline' href='/freelancer-to-finish-vibe-coded-app'>app rescue service</a>{' '}
-						covers or <a className='font-semibold text-primary underline' href='/case-studies#vizment'>read the Vizment case study</a>.
+						covers or <a className='font-semibold text-primary underline' href='/case-studies#vizment'>read the VizMint case study</a>.
 					</p>
 				</section>
 			)}
