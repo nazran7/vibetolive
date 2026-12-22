@@ -81,14 +81,8 @@ export default function RootLayout({ children }) {
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
 				/>
-				{/* Google Analytics - Deferred loading for better performance */}
-				<Script
-					strategy="lazyOnload"
-					src="https://www.googletagmanager.com/gtag/js?id=G-916VTN5QG7"
-				/>
-				<Script
-					id="google-analytics"
-					strategy="lazyOnload"
+				{/* Queue GA configuration before interactive events, while deferring the external script. */}
+				<script
 					dangerouslySetInnerHTML={{
 						__html: `
 							window.dataLayer = window.dataLayer || [];
@@ -100,6 +94,7 @@ export default function RootLayout({ children }) {
 						`,
 					}}
 				/>
+				<Script strategy="lazyOnload" src="https://www.googletagmanager.com/gtag/js?id=G-916VTN5QG7" />
 				<ThemeScript />
 				<div className='w-full min-h-svh text-base-content bg-base-100'>
 					{children}

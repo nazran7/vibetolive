@@ -11,7 +11,7 @@ The site is built with Next.js App Router and includes localized marketing pages
 - Localized prefixes: `/zh`, `/ja`, `/ar`, `/es`, `/ru`, `/fr`
 - Legacy locale aliases redirect permanently to canonical URLs
 - App Router metadata generates canonical, Open Graph, Twitter, and hreflang tags
-- `app/sitemap.js` generates the XML sitemap with alternate-language entries
+- `app/sitemap.xml/route.js` serves a sitemap index; `app/sitemap-en.xml/route.js` and `app/sitemap-localized.xml/route.js` separate English and translated canonical URLs for index coverage reporting. `lib/seo/sitemaps.js` maintains meaningful English content update dates and reciprocal alternate-language entries.
 - `app/robots.ts` points crawlers to the canonical sitemap
 - Service, FAQ, breadcrumb, organization, and website JSON-LD are rendered server-side
 
@@ -58,7 +58,10 @@ npm run dev
 
 ```bash
 npm run lint
+npm test
 npm run build
+npx playwright install chromium
+npm run test:e2e
 ```
 
-The production build should generate the localized SEO pages, `/sitemap.xml`, and `/robots.txt`.
+The production build should generate the localized SEO pages, `/sitemap.xml`, `/sitemap-en.xml`, `/sitemap-localized.xml`, and `/robots.txt`.

@@ -177,6 +177,24 @@ body {
   @apply max-w-full h-auto rounded-lg my-4;
 }
 
+.post-body .post-content table {
+  @apply w-full my-4 text-sm border-collapse;
+}
+
+.post-body .post-content caption {
+  @apply text-sm font-semibold text-left mb-2;
+}
+
+.post-body .post-content th,
+.post-body .post-content td {
+  @apply text-left align-top border-b border-base-content/15 px-1.5 sm:px-3 py-2;
+  overflow-wrap: anywhere;
+}
+
+.post-body .post-content thead {
+  @apply bg-base-200;
+}
+
 /* Ensure all post text respects the theme */
 .post-body .post-content p,
 .post-body .post-content div,

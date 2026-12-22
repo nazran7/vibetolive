@@ -28,7 +28,8 @@ Core offers:
 - [Base44 to Production](https://www.vibetolive.dev/from-base44-to-production): How to make Base44 prototypes production-ready.
 
 ## Reference Guides
-- [Production Readiness Checklist](https://www.vibetolive.dev/production-readiness-checklist): Practical checklist for launch readiness.
+- [Production Readiness Checklist and Free Assessment](https://www.vibetolive.dev/production-readiness-checklist): Interactive 18-question screening with a downloadable action plan and detailed launch checklist.
+- [Lovable Supabase Security Audit](https://www.vibetolive.dev/blog/lovable-supabase-security-audit): Staging walkthrough for verifying data isolation, privileged actions, storage and paid access.
 - [Security Risks in AI-Generated Code](https://www.vibetolive.dev/security-risks-ai-generated-code): Common security risks in AI-built applications.
 - [Why AI Prototypes Break in Production](https://www.vibetolive.dev/why-ai-prototypes-break-in-production): Failure modes that appear after real users arrive.
 - [Should You Rewrite AI Code?](https://www.vibetolive.dev/should-you-rewrite-ai-code): Decision guide for refactor, repair, or rewrite.
