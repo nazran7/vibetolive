@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { useState } from 'react';
 import {
 	FaCheck,
@@ -12,6 +11,7 @@ import {
 	MdHelpCenter,
 } from 'react-icons/md';
 import { getHrefForLocale } from '@/lib/seo/site';
+import ReadinessAssessment from './readinessAssessment';
 
 const AI_BUILDERS = [
 	'Lovable',
@@ -369,24 +369,24 @@ const CHECKLIST_SECTIONS = [
 
 const READINESS_SCORES = [
 	{
-		level: 'Ready for Production',
+		level: 'All applicable checks verified',
 		color: 'border-emerald-500/30 bg-emerald-500/5 text-emerald-700',
-		desc: 'Most critical items are complete. Auth, data access, payments, deployment, monitoring, and QA have been reviewed. Remaining issues are minor improvements.',
+		desc: 'All applicable assessment checks are reported as verified. Review the actual release and any product-specific risks before making the launch decision.',
 	},
 	{
-		level: 'Almost Ready',
+		level: 'Follow-up needed',
 		color: 'border-amber-500/30 bg-amber-500/5 text-amber-700',
 		desc: 'The app works, but a few important areas need cleanup before launch. Common examples include incomplete monitoring, missing tests, weak handoff notes, or unclear rollback steps.',
 	},
 	{
-		level: 'Not Ready Yet',
+		level: 'Critical checks unverified',
 		color: 'border-orange-500/30 bg-orange-500/5 text-orange-700',
-		desc: 'Critical launch risks remain. Common examples include unsafe database permissions, unprotected admin routes, missing webhook validation, exposed secrets, broken production deployment, or no clear auth protection.',
+		desc: 'One or more critical checks are uncertain. Inspect the deployed app and verify those safeguards before inviting real users.',
 	},
 	{
-		level: 'Still a Prototype',
+		level: 'Launch blockers found',
 		color: 'border-red-500/30 bg-red-500/5 text-red-700',
-		desc: 'The app looks good but relies heavily on mock data, preview behavior, frontend-only protection, incomplete backend logic, or manual testing.',
+		desc: 'At least one critical check has failed. Fix it and retest before launch, regardless of the overall percentage.',
 	},
 ];
 
@@ -506,35 +506,27 @@ export default function ProductionReadinessChecklistPage({ langName = 'en', seoD
 				<div className='absolute inset-0 bg-gradient-to-b from-transparent to-base-100' />
 			</div>
 
-			<section className='relative z-10 py-12 lg:py-20 flex flex-col items-center'>
-				<motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className='text-center max-w-4xl'>
-					<h1 className='font-bold text-4xl md:text-6xl lg:text-7xl bg-gradient-to-r from-base-content from-50% to-[#9c9c9c] text-center bg-clip-text text-transparent !leading-[1.2em] mb-6 tracking-tight'>
+			<section className='relative z-10 py-5 md:py-8 lg:py-12 flex flex-col items-center'>
+				<div className='text-center max-w-4xl'>
+					<h1 className='font-bold text-3xl md:text-5xl lg:text-6xl text-center leading-tight mb-4'>
 						Production Readiness Checklist for AI Apps
 					</h1>
-					<h2 className='text-2xl md:text-3xl text-primary font-bold mb-6'>
-						How do you know if an AI-generated app is ready for production?
-					</h2>
-					<p className='text-lg md:text-xl text-base-content/80 mb-6 max-w-3xl mx-auto leading-relaxed'>
-						An AI-generated app is ready for production when it can safely support real users, private data, payments,
-						deployment updates, monitoring, and failure handling. A working demo is not enough. Before launch, the app
-						should be reviewed across authentication, database permissions, backend logic, environment variables, payments,
-						deployment, CI/CD, monitoring, and QA.
+					<p className='text-base md:text-lg text-base-content/80 mb-5 max-w-3xl mx-auto leading-relaxed'>
+						Is your vibe-coded app ready for real users? Check 18 launch risks and get a free, prioritized action plan for your Lovable,
+						Bolt, Cursor, Replit or other AI-built app.
 					</p>
-					<p className='text-base md:text-lg text-base-content/70 mb-10 max-w-2xl mx-auto'>
-						Use this checklist before launching an app built with Lovable, Bolt.new, V0, Cursor, Replit, ChatGPT, Claude,
-						Windsurf, Base44, or another AI-assisted workflow.
-					</p>
-					<div className='flex flex-col sm:flex-row gap-4 justify-center items-center mb-16'>
-						<a href='/production-review?from=checklist' className='btn btn-wide btn-primary rounded-full hover:scale-105 transition-all text-primary-content font-bold shadow-lg shadow-primary/20'>
-							Check My App Readiness
-						</a>
-						<a href='/blog/security-gaps-in-ai-generated-code' className='btn btn-wide btn-outline rounded-full hover:bg-base-content hover:text-base-100 transition-all font-semibold'>
-							Read the Security Checklist
-						</a>
+					<div className='flex flex-wrap gap-4 justify-center items-center'>
+						<a href='#assessment' className='font-semibold text-primary underline underline-offset-4'>Start assessment</a>
+						<a href='#checklist' className='font-semibold text-base-content underline underline-offset-4'>Full 16-area checklist</a>
 					</div>
-				</motion.div>
+				</div>
+			</section>
 
-				<motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className='w-full max-w-4xl bg-base-200 border border-base-content/10 p-6 md:p-8 rounded-2xl shadow-sm'>
+			<ReadinessAssessment />
+
+			<section className='relative z-10 pt-10 pb-6 flex flex-col items-center'>
+
+				<div className='w-full max-w-4xl bg-base-200 border border-base-content/10 p-6 md:p-8 rounded-2xl shadow-sm'>
 					<h3 className='text-xl md:text-2xl font-bold mb-6 flex items-center gap-2'>
 						<span className='p-2 bg-primary/10 text-primary rounded-lg'><FaClipboardList /></span>
 						A production-ready AI app should have:
@@ -550,7 +542,13 @@ export default function ProductionReadinessChecklistPage({ langName = 'en', seoD
 					<p className='mt-6 text-sm text-base-content/70 border-t border-base-content/10 pt-4'>
 						If several items are missing, the app is still a prototype and should be hardened before real users depend on it.
 					</p>
-				</motion.div>
+				</div>
+			</section>
+
+			<section className='relative z-10 mx-auto max-w-5xl px-4 py-8 border-y border-base-content/15' aria-labelledby='assessment-method'>
+				<h2 id='assessment-method' className='text-2xl font-bold mb-3'>How the readiness score works</h2>
+				<p className='text-base-content/80 leading-relaxed'>The assessment divides the number of verified checks by the number of applicable checks. Unverified and failed checks count as zero; optional features you do not use are excluded. A failed critical check blocks a positive readiness result even if your percentage is high. An unknown critical check must be investigated before launch. This is an initial screening, not a substitute for reviewing the deployed app and its code.</p>
+				<p className='mt-3 text-sm text-base-content/75'>The checks are informed by <a className='text-primary underline' href='https://api-security.owasp.org/editions/2023/en/0x11-t10/'>OWASP API security risks</a>, <a className='text-primary underline' href='https://supabase.com/docs/guides/deployment/going-into-prod'>Supabase production guidance</a> and <a className='text-primary underline' href='https://docs.lovable.dev/features/security'>Lovable security guidance</a>. If you use Lovable and Supabase, follow the <a className='text-primary underline' href='/blog/lovable-supabase-security-audit'>Lovable Supabase security audit walkthrough</a> to verify permissions.</p>
 			</section>
 
 			<div className='border-t border-base-content/10 my-10 max-w-6xl mx-auto' />
@@ -621,12 +619,8 @@ export default function ProductionReadinessChecklistPage({ langName = 'en', seoD
 
 				<div className='grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8'>
 					{CHECKLIST_SECTIONS.map((section) => (
-						<motion.article
+						<article
 							key={section.number}
-							initial={{ opacity: 0, y: 16 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.35 }}
-							viewport={{ once: true }}
 							className='border border-base-content/10 bg-base-100 rounded-2xl p-6 md:p-8 scroll-mt-24 h-full'
 							id={`checklist-${section.number}`}
 						>
@@ -651,7 +645,7 @@ export default function ProductionReadinessChecklistPage({ langName = 'en', seoD
 								</p>
 								<p className='text-sm text-base-content/80 leading-relaxed'>{section.redFlags}</p>
 							</div>
-						</motion.article>
+						</article>
 					))}
 				</div>
 			</section>
@@ -663,7 +657,7 @@ export default function ProductionReadinessChecklistPage({ langName = 'en', seoD
 					<h2 className='text-3xl md:text-5xl font-bold bg-gradient-to-r from-base-content from-50% to-[#9c9c9c] bg-clip-text text-transparent mb-6'>
 						Production Readiness Score
 					</h2>
-					<p className='text-lg text-base-content/75'>Use this simple scoring system.</p>
+					<p className='text-lg text-base-content/75'>Interpret the assessment result by the severity of the remaining gaps.</p>
 				</div>
 				<div className='grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto'>
 					{READINESS_SCORES.map((score) => (
@@ -710,7 +704,7 @@ export default function ProductionReadinessChecklistPage({ langName = 'en', seoD
 					<p className='text-sm font-semibold uppercase tracking-wide text-primary'>Related services and guides</p>
 					<h2 className='text-3xl md:text-4xl font-bold mb-4'>Get help with the gaps you find</h2>
 					<p className='text-base text-base-content/75'>
-						Use these pages to support this checklist without duplicating intent.
+						Get targeted help with security, backend fixes, deployment or a specific AI builder.
 					</p>
 				</div>
 				<div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
@@ -774,7 +768,7 @@ export default function ProductionReadinessChecklistPage({ langName = 'en', seoD
 					</p>
 					<div className='flex flex-col sm:flex-row gap-4 justify-center items-center mb-6'>
 						<a href='/production-review?from=checklist' className='btn btn-wide btn-primary rounded-full hover:scale-105 transition-all font-bold shadow-lg'>
-							Check My App Readiness
+							Request a Production Review
 						</a>
 						<a href='/freelancer-to-finish-vibe-coded-app' className='btn btn-wide btn-outline rounded-full font-semibold hover:bg-base-content hover:text-base-100'>
 							Get Help Fixing Your App

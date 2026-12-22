@@ -367,6 +367,7 @@ export default function FromLovableToProductionPage({ langName = 'en', seoData }
 						Share a preview or repository link, the issue holding you up, and your launch date.
 						We agree on what needs fixing and what you’ll get at handoff before work begins.
 					</p>
+					<p className='mb-5 text-sm text-base-content/80'>Not sure what is blocking your launch? <a href='/production-readiness-checklist#assessment' className='font-semibold text-primary underline'>Assess your app for free</a> first.</p>
 
 					<div className='flex flex-col sm:flex-row gap-4 justify-center items-center mb-16'>
 						<a
@@ -799,8 +800,7 @@ export default function FromLovableToProductionPage({ langName = 'en', seoData }
 						Explore more production help
 					</h2>
 					<p className='text-base text-base-content/75'>
-						This page focuses on Lovable-specific production problems. For the full AI-builder overview, start with the main
-						hub.
+						Verify your database and storage permissions with our <a href='/blog/lovable-supabase-security-audit' className='font-semibold text-primary underline'>Lovable Supabase security audit walkthrough</a>, or follow the <a href='/blog/from-lovable-to-production' className='font-semibold text-primary underline'>DIY Lovable launch checklist</a>.
 					</p>
 				</div>
 				<div className='grid grid-cols-1 gap-4 md:grid-cols-2'>

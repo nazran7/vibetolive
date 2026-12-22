@@ -7,7 +7,7 @@ import Cta from '@/components/home/cta';
 import { FAQList } from '@/lib/faqsList';
 import RelatedGuides from '@/components/seo/relatedGuides';
 import JsonLd from '@/components/seo/jsonLd';
-import { breadcrumbSchema, compactJsonLd, faqSchema, serviceSchema } from '@/lib/seo/schema';
+import { breadcrumbSchema, compactJsonLd, faqSchema, serviceSchema, readinessAssessmentSchema } from '@/lib/seo/schema';
 import { DEFAULT_LOCALE } from '@/lib/seo/site';
 import AiPrototypeToProductionPage from './aiPrototypeToProduction';
 import FromLovableToProductionPage from './fromLovableToProduction';
@@ -82,7 +82,7 @@ export default function SEOPageComponent({
 	const faqList = seoFaqList || defaultFaqList; // Always have a FAQ list to show
 	const path = `/${slug}`;
 	const jsonLd = compactJsonLd([
-		serviceSchema({
+		slug === 'production-readiness-checklist' ? (langName === DEFAULT_LOCALE ? readinessAssessmentSchema() : null) : serviceSchema({
 			name: seoData.metaTitle || seoData.heroTitle,
 			description: seoData.metaDescription || seoData.heroSubtitle,
 			path,
@@ -240,6 +240,18 @@ export default function SEOPageComponent({
 				langName={langName}
 				seoData={seoData}
 			/>
+
+			{slug === 'is-lovable-production-ready' && langName === DEFAULT_LOCALE && (
+				<section className='mx-auto mb-10 max-w-4xl border-y border-base-content/15 px-4 py-8'>
+					<h2 className='mb-3 text-2xl font-bold'>Three decisions before you publish a Lovable app</h2>
+					<ul className='space-y-4 text-base-content/80'>
+						<li><strong>Public prototype:</strong> A non-sensitive demo can often stay on Lovable hosting. Confirm the public experience works and no private data or credentials are exposed.</li>
+						<li><strong>Private beta:</strong> For accounts, private files or team dashboards, verify access with separate test users. Follow the <a className='font-semibold text-primary underline' href='/blog/lovable-supabase-security-audit'>Lovable Supabase security audit</a> if you use that backend.</li>
+						<li><strong>Paid production:</strong> Verify subscription permissions and failure handling, repeatable releases, monitoring and recovery. Use the <a className='font-semibold text-primary underline' href='/production-readiness-checklist#assessment'>free readiness assessment</a> and our <a className='font-semibold text-primary underline' href='/blog/from-lovable-to-production'>DIY launch checklist</a>.</li>
+					</ul>
+					<p className='mt-4 text-base-content/80'>If you already have a working build but need an engineer to fix the launch risks, <a className='font-semibold text-primary underline' href='/from-lovable-to-production'>hire a developer for your Lovable production launch</a>.</p>
+				</section>
+			)}
 
 			{slug === 'vibe-coded-app-to-production' && langName === DEFAULT_LOCALE && (
 				<section className='mx-auto mb-10 max-w-3xl border-y border-base-content/15 px-4 py-8'>

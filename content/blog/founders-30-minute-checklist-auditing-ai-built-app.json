@@ -1,7 +1,7 @@
 {
 	"title": "The Founder’s 30-Minute Checklist for Auditing an AI-Built App",
 	"publishedAt": "2026-08-13T11:04:19.845Z",
-	"updatedAt": "2026-08-13T11:04:19.845Z",
+	"updatedAt": "2026-12-22",
 	"excerpt": "Built your app with AI and getting ready to launch? Use this founder-friendly 30-minute checklist to audit security, payments, auth, database access, AI usage, monitoring, performance, and launch readiness before real users find the risks.",
 	"coverImage": "/blog/founders-30-minute-checklist-auditing-ai-built-app/cover.jpg",
 	"categories": [
@@ -23,6 +23,10 @@
 	"metaDescription": "Use this 30-minute founder checklist to audit your AI-built app for security, payments, auth, database access, AI usage, monitoring, and launch risks.",
 	"focusKeyword": "AI-built app audit checklist",
 	"sections": [
+		{
+			"heading": "Start with your own launch risk report",
+			"html": "<p>Use the <a href=\"/production-readiness-checklist#assessment\">free production readiness assessment</a> alongside this 30-minute audit. Answer the checks based on evidence and download your prioritized report. A failed or unknown critical check still needs investigation even when most other checks pass.</p><p>Write down the expected result, actual result, and next action for every failed test. For file uploads, use synthetic files rather than real customer documents; consider malware scanning where your file types and exposure warrant it. Check that unauthorized accounts cannot request the files directly. For billing, use test payments and verify access in the protected API, not only the interface. If you need help repairing the gaps, see the <a href=\"/freelancer-to-finish-vibe-coded-app\">vibe-coded app rescue service</a> or <a href=\"/case-studies#vizment\">the VizMint repair case study</a>.</p>"
+		},
 		{
 			"heading": "Introduction",
 			"html": "<p>AI has made it easier than ever for founders to build software.</p><p>With tools like Cursor, Lovable, Bolt, v0, Replit, Windsurf, ChatGPT, and Claude, a solo founder can now create a working app, SaaS product, dashboard, marketplace, AI tool, internal platform, or MVP much faster than before.</p><p>That speed is a major advantage.</p><p>But it also creates a new founder problem:</p><p>Your app may look ready before it is actually ready.</p><p>The interface may look polished.<br>The login page may work.<br>The dashboard may load.<br>The AI feature may generate output.<br>The checkout button may open.<br>The demo may feel impressive.</p><p>But production readiness is not about whether the app works once during testing.</p><p>Production readiness means the app can handle real users, private data, payments, errors, AI usage, uploads, traffic, and unexpected behavior without putting the business at risk.</p><p>This 30-minute checklist helps founders quickly audit an AI-built app before launch, before the first paying customer, or before scaling traffic.</p><p>The goal is not to perform a perfect technical audit.</p><p>The goal is to find the highest-risk problems fast.</p>"

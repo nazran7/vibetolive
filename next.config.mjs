@@ -70,6 +70,11 @@ const nextConfig = {
 				destination: '/blog/from-prototype-to-product',
 				permanent: true,
 			},
+			{
+				source: '/blog/:slug(ai-app-audit-checklist-security-payment-launch-risks|audit-your-ai-app-in-30-minutes)',
+				destination: '/blog/founders-30-minute-checklist-auditing-ai-built-app',
+				permanent: true,
+			},
 		];
 	},
 };

@@ -1,6 +1,8 @@
 import { defaultLocale } from '@/lib/i18n';
 import { notFound } from 'next/navigation';
-import { buildPageMetadata } from '@/lib/seo/site';
+import { buildPageMetadata, SITE_NAME, SITE_URL, getAbsoluteUrl } from '@/lib/seo/site';
+import JsonLd from '@/components/seo/jsonLd';
+import { breadcrumbSchema } from '@/lib/seo/schema';
 import { getAllPosts, getPostBySlug } from '@/lib/blog';
 import { formatPostDate } from '@/lib/formatPostDate';
 import parse, { attributesToProps, domToReact } from 'html-react-parser';
@@ -49,9 +51,27 @@ export default function Page({ params }) {
 	const item = getPostBySlug(params?.name);
 
 	if (!item) notFound();
+	const path = `/blog/${item.slug}`;
+	const url = getAbsoluteUrl(path);
+	const image = item.coverImage || '/og.png';
+	const article = {
+		'@context': 'https://schema.org',
+		'@type': 'BlogPosting',
+		'@id': `${url}#article`,
+		mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+		headline: item.title,
+		description: item.metaDescription || item.excerpt,
+		image: image.startsWith('http') ? image : `${SITE_URL}${image}`,
+		datePublished: new Date(item.publishedAt).toISOString(),
+		dateModified: new Date(item.updatedAt || item.publishedAt).toISOString(),
+		author: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
+		publisher: { '@id': `${SITE_URL}/#organization` },
+		inLanguage: 'en',
+	};
 
 	return (
 		<main className="w-full">
+			<JsonLd data={[article, breadcrumbSchema({ items: [{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: item.title, path }] })]} />
 			{/* Hero Header Section - Dribbble Style */}
 			<div className="relative w-full mb-12 overflow-hidden">
 				{/* Background with theme color - extends fully behind title area and half behind image with curved edge */}
@@ -114,7 +134,8 @@ export default function Page({ params }) {
 
 							{/* Meta Info - No Author */}
 							<div className="flex flex-wrap items-center gap-4 text-sm text-base-content/60">
-								<span>{formatPostDate(item.publishedAt)}</span>
+								<time dateTime={item.publishedAt}>{formatPostDate(item.publishedAt)}</time>
+								{item.updatedAt && new Date(item.updatedAt) > new Date(item.publishedAt) && <span>Updated <time dateTime={item.updatedAt}>{formatPostDate(item.updatedAt)}</time></span>}
 								{item.tags && item.tags.length > 0 && (
 									<div className="flex flex-wrap gap-2">
 										{item.tags.map((tag, i) => (
@@ -137,7 +158,7 @@ export default function Page({ params }) {
 			<article className="container mx-auto px-4 md:px-8 py-8 max-w-5xl">
 				<div className="space-y-12">
 					{item.sections.map((section, sectionIndex) => (
-						<section key={sectionIndex} className="space-y-6">
+						<section key={sectionIndex} className="space-y-6 min-w-0">
 							{/* Sub Section Title */}
 							{section.heading && (
 								<h2 className="text-3xl md:text-4xl font-bold text-base-content">

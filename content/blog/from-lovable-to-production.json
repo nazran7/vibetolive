@@ -1,7 +1,7 @@
 {
 	"title": "How to Take a Lovable App to Production: A Launch Checklist",
 	"publishedAt": "2026-05-14T10:23:53.168Z",
-	"updatedAt": "2026-12-17",
+	"updatedAt": "2026-12-22",
 	"excerpt": "Make your Lovable app production-ready by rehearsing signup, data access, payments, and the main workflow with test accounts before inviting customers.",
 	"coverImage": "/blog/from-lovable-to-production/cover.jpg",
 	"categories": [
@@ -21,6 +21,10 @@
 	"metaDescription": "Get your Lovable app production-ready. Choose a hosting path, rehearse the first customer journey, and decide what needs fixing before launch.",
 	"focusKeyword": "Lovable to production",
 	"sections": [
+		{
+			"heading": "Check your launch blockers before you publish",
+			"html": "<p>Take the <a href=\"/production-readiness-checklist#assessment\">free production readiness assessment</a> to identify the checks you still need to verify. If you use Supabase, the <a href=\"/blog/lovable-supabase-security-audit\">Lovable Supabase security audit</a> shows exactly how to test access for anonymous users, two different accounts, admins and paid subscribers in staging.</p>"
+		},
 		{
 			"heading": "Choose how to launch your Lovable app",
 			"html": "<p>Start by deciding whether to <a href=\"https://docs.lovable.dev/features/publish\">publish with Lovable</a> or <a href=\"https://docs.lovable.dev/integrations/github\">sync your project to GitHub</a> and deploy it from your repository. Before switching hosts, list what your app relies on for login, database, storage, and billing. Your code can move while those services still need their own configuration.</p><p>Either way, make the first customer journey your launch test. A production-ready Lovable app should let a new customer sign up, complete the main task, see the right result, and return to it later. If you need an engineer to resolve blockers, see our <a href=\"/from-lovable-to-production\">Lovable launch service</a>.</p>"
