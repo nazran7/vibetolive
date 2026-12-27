@@ -677,7 +677,7 @@ export default function ProductionReadinessChecklistPage({ langName = 'en', seoD
 						What to Do If Your App Fails the Checklist
 					</h2>
 					<p className='text-lg text-base-content/75 mb-4'>
-						Do not panic. Most AI-generated apps fail several checklist items before production hardening.
+						Start with the first failed critical check. Record what happened, what you expected, and how to repeat it with a test account.
 					</p>
 				</div>
 				<div className='max-w-3xl mx-auto space-y-4'>
@@ -691,8 +691,8 @@ export default function ProductionReadinessChecklistPage({ langName = 'en', seoD
 						</div>
 					))}
 					<p className='text-base text-base-content/70 pt-4'>
-						The goal is not to make the app perfect. The goal is to remove the launch blockers that could expose data, lose
-						payments, break user flows, or damage trust.
+						If several checks fail in the same workflow, such as sign-up, checkout and paid access, fix and retest the whole journey.
+						Our <a className='font-semibold text-primary underline' href='/ai-prototype-to-production'>AI prototype to production service</a> covers the code changes, release and handover.
 					</p>
 				</div>
 			</section>

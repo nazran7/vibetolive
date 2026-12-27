@@ -1,7 +1,7 @@
 {
 	"title": "How to Add Monitoring to an AI-Generated App in One Afternoon",
 	"publishedAt": "2026-06-25T10:12:14.591Z",
-	"updatedAt": "2026-06-25T10:12:14.591Z",
+	"updatedAt": "2026-12-27",
 	"excerpt": "AI-generated apps can be built fast, but without monitoring, production problems stay invisible. Learn how to add practical monitoring to your AI-built app in one afternoon, including error tracking, uptime checks, logs, performance monitoring, API alerts, AI usage tracking, and deployment visibility.",
 	"coverImage": "/blog/add-monitoring-to-ai-generated-app/cover.jpg",
 	"categories": [
@@ -93,7 +93,7 @@
 		},
 		{
 			"heading": "How VibeToLive Can Help",
-			"html": "<p>If you built your app with AI and are preparing for production, VibeToLive can help add the monitoring foundation your app needs before real users expose hidden issues.</p><p>We help review your app’s architecture, API routes, authentication, database, payments, AI usage, deployment flow, logs, alerts, and production risks.</p><p>VibeToLive can help with:</p><p>Error tracking setup<br> Uptime monitoring<br> Health check endpoints<br> API monitoring<br> Payment webhook monitoring<br> AI usage tracking<br> Logging cleanup<br> Performance monitoring<br> Deployment monitoring<br> Alert configuration<br> Production readiness review</p><p>The goal is simple:</p><p>Make sure you can see problems before they hurt users, revenue, or trust.</p>"
+			"html": "<p>Start with one alert for a failed customer task and one for a missed background job. If you need help connecting errors to releases, our <a class=\"text-primary hover:underline\" href=\"/monitoring-for-ai-apps\">AI app monitoring service</a> covers logs and alert setup. Use the <a class=\"text-primary hover:underline\" href=\"/production-readiness-checklist#assessment\">production readiness assessment</a> to check recovery and rollback as well.</p>"
 		},
 		{
 			"heading": "Final Thoughts",

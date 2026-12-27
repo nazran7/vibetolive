@@ -135,13 +135,13 @@ export default function AiPrototypeToProductionPage({ seoData, dict, langName })
 					</h2>
 
 					<p className="text-lg md:text-xl text-base-content/80 mb-8 max-w-3xl mx-auto leading-relaxed">
-						Yes. An AI-generated prototype can become a real product, but it needs more than a working demo. 
-						Before real users, payments, customer data, or production traffic are involved, the app should be reviewed for 
-						authentication, security, databases, webhooks, and deployment.
+						Yes. We work in your existing codebase. We test the journey from sign-up to paid access, fix the parts that fail
+						and set up a repeatable deployment with a rollback plan.
 					</p>
 
 					<p className="text-base md:text-lg text-base-content/70 mb-10 max-w-2xl mx-auto">
-						VibeToLive helps founders turn apps built with <strong className="text-base-content">Lovable, Bolt.new, V0, Cursor, Replit, ChatGPT, Claude, Windsurf, Base44,</strong> and other AI-assisted workflows into secure, scalable, production-ready products without rebuilding everything from scratch.
+						For VizMint, we repaired Excel uploads, turned OpenAI responses into results users could read, and fixed the paywall.
+						Bring a demo and the first workflow you need customers to trust.
 					</p>
 
 					{/* Action Buttons */}

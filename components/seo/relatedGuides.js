@@ -2,33 +2,44 @@ import { getAllSEOPageSlugs, getSEOPageBySlug } from '@/lib/seoPagesData';
 import { defaultLocale } from '@/lib/i18n';
 import { getHrefForLocale, normalizeLocale } from '@/lib/seo/site';
 
-const prioritySlugs = [
+const overview = [
 	'ai-prototype-to-production',
-	'is-lovable-production-ready',
+	'production-readiness-checklist',
+	'ai-app-security-audit',
 	'from-lovable-to-production',
 	'freelancer-to-finish-vibe-coded-app',
-	'production-readiness-checklist',
-	'from-chatgpt-to-production',
-	'from-v0-to-production',
+	'vibe-coded-app-to-production',
+	'is-lovable-production-ready',
 	'from-bolt-to-production',
-	'migrate-from-bolt-to-aws',
-	'from-cursor-to-production',
-	'from-replit-to-production',
-	'ai-app-security-audit',
-	'monitoring-for-ai-apps',
-	'prototype-deployment-service',
-	'ai-app-cicd-setup',
-	'ai-app-builder-with-backend',
-	'security-risks-ai-generated-code',
 ];
+
+// Order each group by what a founder would need next. Keep targets localizable.
+const launch = ['ai-prototype-to-production', 'ai-app-security-audit', 'prototype-deployment-service', 'freelancer-to-finish-vibe-coded-app'];
+const operations = ['prototype-deployment-service', 'ai-app-cicd-setup', 'monitoring-for-ai-apps'];
+const access = ['ai-app-security-audit', 'ai-app-builder-with-backend', 'production-readiness-checklist', 'freelancer-to-finish-vibe-coded-app', 'ai-prototype-to-production'];
+const platformPairs = [
+	['from-bolt-to-production', 'migrate-from-bolt-to-aws'],
+	['from-replit-to-production', 'replit-apps-production-problems'],
+	['from-lovable-to-production', 'is-lovable-production-ready'],
+	['from-v0-to-production', 'from-v0-to-production-reality'],
+];
+
+function relatedSlugs(slug) {
+	if (!slug) return overview;
+	const pair = platformPairs.find((group) => group.includes(slug));
+	if (pair) return pair[0] === slug ? launch : [pair[0], ...launch];
+	if (operations.includes(slug)) return [...operations, 'ai-app-security-audit', 'ai-prototype-to-production'];
+	if (['security-risks-ai-generated-code', 'your-first-paying-user-will-break-your-app', 'ai-app-builder-with-backend'].includes(slug)) return access;
+	if (slug === 'should-you-rewrite-ai-code') return ['freelancer-to-finish-vibe-coded-app', 'ai-prototype-to-production', ...operations];
+	if (slug === 'production-readiness-checklist') return [...launch, 'monitoring-for-ai-apps', 'ai-app-cicd-setup'];
+	if (launch.includes(slug)) return [...launch, 'ai-app-builder-with-backend'];
+	return ['production-readiness-checklist', ...launch, 'ai-app-builder-with-backend'];
+}
 
 export default function RelatedGuides({ langName = defaultLocale, currentSlug, limit = 8 }) {
 	const locale = normalizeLocale(langName);
 	const allSlugs = getAllSEOPageSlugs();
-	const orderedSlugs = [
-		...prioritySlugs,
-		...allSlugs.filter((slug) => !prioritySlugs.includes(slug)),
-	].filter((slug) => slug !== currentSlug);
+	const orderedSlugs = relatedSlugs(currentSlug).filter((slug) => slug !== currentSlug && allSlugs.includes(slug));
 
 	const guides = orderedSlugs.slice(0, limit).map((slug) => {
 		const page = getSEOPageBySlug(slug, locale) || getSEOPageBySlug(slug, defaultLocale);
@@ -45,11 +56,11 @@ export default function RelatedGuides({ langName = defaultLocale, currentSlug, l
 				<div className='flex flex-col gap-3 md:items-center md:text-center'>
 					<p className='text-sm font-semibold uppercase tracking-wide text-primary'>Production guides</p>
 					<h2 id='related-guides-heading' className='text-3xl md:text-5xl font-bold'>
-						From AI tool to production
+						{currentSlug ? 'Related launch resources' : 'From AI tool to production'}
 					</h2>
-					<p className='max-w-3xl text-lg text-base-content/75'>
+					{!currentSlug && <p className='max-w-3xl text-lg text-base-content/75'>
 						Explore focused guides for turning AI-built apps from Lovable, V0, Bolt, Cursor, Replit, ChatGPT, Claude, Windsurf, and Base44 into production-ready software.
-					</p>
+					</p>}
 				</div>
 				<div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
 					{guides.map((guide) => (
