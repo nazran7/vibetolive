@@ -66,11 +66,39 @@ test('checklist metadata and content render without JavaScript, translations kee
 		const structuredData = (await page.locator('script[type="application/ld+json"]').allTextContents()).flatMap((value) => JSON.parse(value));
 		expect(structuredData.filter((item) => item['@type'] === 'WebApplication')).toHaveLength(1);
 		await expect(page.locator('link[hreflang="zh"]')).toHaveAttribute('href', `${canonical}/zh/production-readiness-checklist`);
+		await expect(page.locator('header a[hreflang="zh"]')).toHaveAttribute('href', '/zh/production-readiness-checklist');
+		await expect(page.locator('header a[href*="__seo__"]')).toHaveCount(0);
 		await page.goto(`${baseURL}/zh/production-readiness-checklist`);
+		await expect(page.locator('header a[hreflang="en"]')).toHaveAttribute('href', '/production-readiness-checklist');
+		await expect(page.locator('header a[hreflang="fr"]')).toHaveAttribute('href', '/fr/production-readiness-checklist');
+		await expect(page.locator('header a[aria-current="page"][hreflang="zh"]')).toHaveCount(1);
 		await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
 		await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `${canonical}/zh/production-readiness-checklist`);
 		await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', `${canonical}/production-readiness-checklist`);
 	} finally { await context.close(); }
+});
+
+test('editorial links connect a founder audit with the launch service and review', async ({ page }) => {
+	await page.route('https://www.googletagmanager.com/**', (route) => route.abort());
+	await page.goto('/blog/founders-30-minute-checklist-auditing-ai-built-app');
+	await expect(page.locator('header a[hreflang]')).toHaveCount(0);
+	await expect(page.locator('article p a[href="/ai-app-security-audit"]')).toHaveCount(1);
+	await page.locator('article p a[href="/ai-prototype-to-production"]').click();
+	await expect(page).toHaveURL(/\/ai-prototype-to-production$/);
+	await expect(page.locator('main a[href="/production-review?from=prototype"]').first()).toBeVisible();
+	await expect(page.locator('main')).toContainText('Excel uploads');
+	await expect(page.locator('header a[hreflang="es"]')).toHaveAttribute('href', '/es/ai-prototype-to-production');
+});
+
+test('related links match the platform and stay in the selected locale', async ({ page }) => {
+	await page.goto('/es/migrate-from-bolt-to-aws');
+	const section = page.locator('section[aria-labelledby="related-guides-heading"]');
+	await expect(section.locator('a').first()).toHaveAttribute('href', '/es/from-bolt-to-production');
+	await expect(section.locator('a[href="/es/migrate-from-bolt-to-aws"]')).toHaveCount(0);
+	await expect(page.locator('a[href="#"]')).toHaveCount(0);
+	await expect(section.locator('a:not([href^="/es/"])')).toHaveCount(0);
+	await page.goto('/production-readiness-checklist');
+	await expect(page.locator('main p a[href="/ai-prototype-to-production"]')).toHaveCount(1);
 });
 
 test('Lovable guide publishes article metadata and links to the assessment and service', async ({ page }) => {

@@ -14,7 +14,7 @@ export default function SEOLayout({ children, params }) {
 
 	return (
 		<>
-			<Navbar lang={lang} />
+			<Navbar lang={lang} publicPath={`/${slugArray.at(-1)}`} />
 			<main className='px-5 min-h-screen'>{children}</main>
 			<Footer lang={lang} />
 		</>

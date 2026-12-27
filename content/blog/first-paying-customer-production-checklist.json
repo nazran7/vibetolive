@@ -1,7 +1,7 @@
 {
 	"title": "The “First Paying Customer” Production Checklist",
 	"publishedAt": "2026-07-09T07:17:15.701Z",
-	"updatedAt": "2026-07-09T07:17:15.701Z",
+	"updatedAt": "2026-12-27",
 	"excerpt": "Your first paying customer changes everything. Before someone pays for your AI-built app, make sure the product is secure, stable, usable, monitored, and ready to support real business expectations. Use this production checklist to review auth, payments, data, onboarding, support, monitoring, and launch risk before charging customers.",
 	"coverImage": "/blog/first-paying-customer-production-checklist/cover.jpg",
 	"categories": [
@@ -58,7 +58,7 @@
 		},
 		{
 			"heading": "Checklist 4: Test Payment and Subscription Logic Carefully",
-			"html": "<p>Payment is where your app becomes a business.</p><p>Before accepting your first payment, test the billing flow end to end.</p><p>Check:</p><p>Checkout opens with the correct plan.<br> The correct price is shown.<br> Test mode and live mode are not mixed.<br> Payment success unlocks access.<br> Payment failure is handled clearly.<br> Subscription status updates in your database.<br> Webhook events are verified.<br> Canceled subscriptions remove paid access.<br> Plan changes update feature access.<br> Invoices and receipts work if needed.<br> Billing portal works if available.</p><p>Do not trust the browser success page as the only proof of payment.</p><p>The most reliable approach is to update access based on trusted webhook events from the payment provider.</p><h3><strong>Production rule</strong></h3><p>Paid access should be controlled by verified payment status, not by a frontend redirect.</p>",
+			"html": "<p>Payment is where your app becomes a business.</p><p>Before accepting your first payment, test the billing flow end to end.</p><p>Check:</p><p>Checkout opens with the correct plan.<br> The correct price is shown.<br> Test mode and live mode are not mixed.<br> Payment success unlocks access.<br> Payment failure is handled clearly.<br> Subscription status updates in your database.<br> Webhook events are verified.<br> Canceled subscriptions remove paid access.<br> Plan changes update feature access.<br> Invoices and receipts work if needed.<br> Billing portal works if available.</p><p>Do not trust the browser success page as the only proof of payment.</p><p>The most reliable approach is to update access based on trusted webhook events from the payment provider.</p><h3><strong>Production rule</strong></h3><p>Paid access should be controlled by verified payment status, not by a frontend redirect.</p><p>Record when the subscription starts, when a cancellation takes effect and when access should end. If your app uses Supabase, compare those outcomes with the <a class=\"text-primary hover:underline\" href=\"/blog/lovable-supabase-security-audit\">paid and unpaid account test matrix</a>.</p>",
 			"images": [
 				"/blog/first-paying-customer-production-checklist/test-payment-and-subscription-logic-carefully.webp"
 			]
@@ -118,7 +118,7 @@
 		},
 		{
 			"heading": "How VibeToLive Can Help",
-			"html": "<p>If you built your app with AI and are preparing for your first paying customer, VibeToLive can help you get production-ready before money changes hands.</p><p>We help review the parts that matter most before launch:</p><p>Authentication<br> Authorization<br> Payment flow<br> Subscription logic<br> Webhook setup<br> Paid feature access<br> Database security<br> Environment variables<br> Secrets management<br> Core product flow<br> Monitoring<br> Error tracking<br> AI usage limits<br> Deployment safety<br> Onboarding<br> Support readiness</p><p>The goal is simple:</p><p>Make sure your first paying customer gets a product that feels trustworthy, stable, and ready for real use.</p><p>VibeToLive helps turn AI-built prototypes into production-ready apps customers can pay for with confidence.</p>"
+			"html": "<p>Run the <a class=\"text-primary hover:underline\" href=\"/production-readiness-checklist#assessment\">readiness assessment</a> before accepting the first payment. If you cannot explain why a particular account has paid access, pause the rollout and request a <a class=\"text-primary hover:underline\" href=\"/ai-app-security-audit\">review of billing and permissions</a>.</p>"
 		},
 		{
 			"heading": "Final Thoughts",

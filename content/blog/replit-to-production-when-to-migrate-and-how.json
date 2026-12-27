@@ -1,7 +1,7 @@
 {
 	"title": "Replit to Production: When to Migrate and How",
 	"publishedAt": "2026-06-18T07:04:30.847Z",
-	"updatedAt": "2026-06-18T07:04:30.847Z",
+	"updatedAt": "2026-12-27",
 	"excerpt": "Replit is great for building and testing apps fast, but production apps often need stronger hosting, security, scaling, database control, and deployment workflows. Learn when to migrate from Replit and how to do it safely.",
 	"coverImage": "/blog/replit-to-production-when-to-migrate-and-how/cover.jpg",
 	"categories": [
@@ -84,7 +84,7 @@
 		},
 		{
 			"heading": "Post-Migration Production Checklist",
-			"html": "<p>After migration, test your app like a real user.</p><p>Do not only check whether the homepage loads.</p><p>Use this checklist:</p><p>Signup works.<br> Login works.<br> Logout works.<br> Password reset works.<br> Private routes are protected.<br> Users can only access their own data.<br> Admin routes are protected.<br> Database reads work.<br> Database writes work.<br> File uploads work.<br> Private file permissions work.<br> Payment checkout works.<br> Payment webhooks update the database.<br> Canceled subscriptions remove access.<br> Emails send correctly.<br> AI features work with usage limits.<br> Rate limits are active.<br> Environment variables are correct.<br> Errors are logged privately.<br> Raw errors are not shown to users.<br> Analytics are installed.<br> Monitoring is active.<br> Mobile layout works.<br> Production domain works.<br> SSL works.<br> Rollback process is known.</p><p>Do not consider migration complete until the main user journey works from start to finish.</p>"
+			"html": "<p>After migration, test your app like a real user.</p><p>Do not only check whether the homepage loads.</p><p>Use this checklist:</p><p>Signup works.<br> Login works.<br> Logout works.<br> Password reset works.<br> Private routes are protected.<br> Users can only access their own data.<br> Admin routes are protected.<br> Database reads work.<br> Database writes work.<br> File uploads work.<br> Private file permissions work.<br> Payment checkout works.<br> Payment webhooks update the database.<br> Canceled subscriptions remove access.<br> Emails send correctly.<br> AI features work with usage limits.<br> Rate limits are active.<br> Environment variables are correct.<br> Errors are logged privately.<br> Raw errors are not shown to users.<br> Analytics are installed.<br> Monitoring is active.<br> Mobile layout works.<br> Production domain works.<br> SSL works.<br> Rollback process is known.</p><p>Do not consider migration complete until the main user journey works from start to finish.</p><p>Run the <a class=\"text-primary hover:underline\" href=\"/production-readiness-checklist#assessment\">production readiness assessment</a> against the new environment. Do not retire the original deployment until you have verified the stored data, sign-in and background jobs.</p>"
 		},
 		{
 			"heading": "Replit to Production: Quick Answer for Founders",
@@ -92,7 +92,7 @@
 		},
 		{
 			"heading": "How VibeToLive Can Help",
-			"html": "<p>If you built your app in Replit and it is starting to gain real users, VibeToLive can help turn it into a production-ready product.</p><p>We review the app’s architecture, authentication, authorization, database logic, API routes, environment variables, secrets, payments, file storage, deployment workflow, performance, and monitoring setup.</p><p>The goal is not only to move the app from one platform to another.</p><p>The goal is to make sure the app is secure, stable, scalable, and ready for real users.</p><p>VibeToLive can help with:</p><p>Replit app migration<br> Production hosting setup<br> Database migration<br> Authentication review<br> Payment and webhook setup<br> Environment variable cleanup<br> File storage setup<br> Security hardening<br> Performance optimization<br> CI/CD setup<br> Monitoring and logging<br> Launch readiness review</p><p>Whether your Replit app is an MVP, SaaS product, AI tool, marketplace, internal dashboard, client portal, or automation platform, a production migration review can help you avoid common launch problems before they become expensive.</p>"
+			"html": "<p>Bring your current deployment settings and a list of the jobs that must keep running. Our <a class=\"text-primary hover:underline\" href=\"/from-replit-to-production\">Replit production service</a> can help decide what to keep on Replit and what to move.</p>"
 		},
 		{
 			"heading": "Final Thoughts",

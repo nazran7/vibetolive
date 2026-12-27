@@ -1,7 +1,7 @@
 {
 	"title": "AI-Generated App Audit: What to Check Before Users, Payments, and Scale",
 	"publishedAt": "2026-08-27T07:40:39.562Z",
-	"updatedAt": "2026-08-27T07:40:39.562Z",
+	"updatedAt": "2026-12-27",
 	"excerpt": "Build your app with AI and preparing to launch? This audit guide helps founders check the most important risks before real users, payments, and scale arrive, including auth, data ownership, secrets, payments, AI usage, monitoring, performance, and deployment safety.",
 	"coverImage": "/blog/ai-generated-app-audit-before-users-payments-scale/cover.jpg",
 	"categories": [
@@ -33,7 +33,7 @@
 		},
 		{
 			"heading": "The Three Stages You Must Audit For",
-			"html": "<p>A strong AI-generated app audit should focus on three stages:</p><p>Users<br>Payments<br>Scale</p><p>Each stage introduces different risks.</p><p>Before users arrive, the app must protect accounts, private data, files, sessions, and user flows.</p><p>Before payments arrive, the app must handle checkout, webhooks, subscriptions, plan access, cancellations, billing support, and paid feature restrictions.</p><p>Before scale arrives, the app must handle performance, database growth, AI usage, monitoring, deployment safety, rate limits, and support workflows.</p><p>A prototype may survive without these checks.</p><p>A real product cannot.</p><p>The goal of the audit is not to make the app perfect.</p><p>The goal is to make it safe, stable, and ready enough for the next stage.</p>"
+			"html": "<p>A strong AI-generated app audit should focus on three stages:</p><p>Users<br>Payments<br>Scale</p><p>Each stage introduces different risks.</p><p>Before users arrive, the app must protect accounts, private data, files, sessions, and user flows.</p><p>Before payments arrive, the app must handle checkout, webhooks, subscriptions, plan access, cancellations, billing support, and paid feature restrictions.</p><p>Before scale arrives, the app must handle performance, database growth, AI usage, monitoring, deployment safety, rate limits, and support workflows.</p><p>A prototype may survive without these checks.</p><p>A real product cannot.</p><p>The goal of the audit is not to make the app perfect.</p><p>The goal is to make it safe, stable, and ready enough for the next stage.</p><p>Short on time? Use the <a class=\"text-primary hover:underline\" href=\"/blog/founders-30-minute-checklist-auditing-ai-built-app\">30-minute founder audit</a> to choose which workflow to test first. Repeat it after each change to billing or permissions.</p>"
 		},
 		{
 			"heading": "Audit Area 1: The Main User Journey",
@@ -105,7 +105,7 @@
 		},
 		{
 			"heading": "How VibeToLive Can Help",
-			"html": "<p>If you built your app with AI and want to know whether it is ready for real users, payments, and scale, VibeToLive can help with a deeper production audit.</p><p>We review the areas that matter most:</p><p>Authentication<br>Authorization<br>Database access<br>Payment logic<br>Webhook handling<br>Paid feature access<br>Secrets management<br>Environment variables<br>Input validation<br>File uploads<br>AI usage limits<br>API route security<br>Performance bottlenecks<br>Monitoring gaps<br>Deployment workflow<br>Rollback safety<br>First customer readiness</p><p>The goal is to give you a clear answer:</p><p>Is the app safe to launch?<br>What needs to be fixed first?<br>Can the current code be hardened?<br>Does a module need to be rebuilt?<br>Is the app ready for users, payments, and scale?</p><p>VibeToLive helps turn AI-generated apps into secure, stable, production-ready software.</p>"
+			"html": "<p>For a working app with uncertain data permissions or subscription rules, an <a class=\"text-primary hover:underline\" href=\"/ai-app-security-audit\">audit of your API and paid access</a> can identify what to fix before charging customers. If the problem spans several workflows, see how we <a class=\"text-primary hover:underline\" href=\"/ai-prototype-to-production\">prepare an existing prototype for production</a>.</p>"
 		},
 		{
 			"heading": "Final Thoughts",

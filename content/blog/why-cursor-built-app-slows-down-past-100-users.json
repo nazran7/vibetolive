@@ -1,7 +1,7 @@
 {
 	"title": "Why Your Cursor-Built App Slows Down Past 100 Users",
 	"publishedAt": "2026-07-16T11:11:58.787Z",
-	"updatedAt": "2026-07-16T11:22:22.997Z",
+	"updatedAt": "2026-12-27",
 	"excerpt": "Cursor can help you build a working app fast, but performance problems often appear when real users arrive. Learn why Cursor-built apps slow down past 100 users and how to fix database queries, API calls, caching, frontend rendering, AI usage, and deployment bottlenecks before growth breaks the product.",
 	"coverImage": "/blog/why-cursor-built-app-slows-down-past-100-users/cover.jpg",
 	"categories": [
@@ -76,7 +76,7 @@
 		},
 		{
 			"heading": "Reason 10: No Monitoring Means You Guess Instead of Diagnose",
-			"html": "<p>When an app slows down, many founders guess.</p><p>They assume the hosting is bad.<br> They assume the database is slow.<br> They assume users are doing too much.<br> They assume the AI provider is the problem.</p><p>But without monitoring, you do not really know.</p><h3><strong>What to monitor</strong></h3><p>API response times<br> Database query times<br> Frontend errors<br> Backend errors<br> Uptime<br> AI request volume<br> AI cost<br> Slow pages<br> File upload failures<br> Payment webhook failures<br> Server CPU and memory<br> Deployment errors</p><p>Monitoring helps you answer:</p><p>Which route is slow?<br> Which query is expensive?<br> Which page is failing?<br> Which user action triggers delays?<br> Did the slowdown start after a deployment?<br> Is the AI provider timing out?<br> Is the database overloaded?</p><h3><strong>Production rule</strong></h3><p>Performance optimization starts with visibility.</p>"
+			"html": "<p>When an app slows down, many founders guess.</p><p>They assume the hosting is bad.<br> They assume the database is slow.<br> They assume users are doing too much.<br> They assume the AI provider is the problem.</p><p>But without monitoring, you do not really know.</p><h3><strong>What to monitor</strong></h3><p>API response times<br> Database query times<br> Frontend errors<br> Backend errors<br> Uptime<br> AI request volume<br> AI cost<br> Slow pages<br> File upload failures<br> Payment webhook failures<br> Server CPU and memory<br> Deployment errors</p><p>Monitoring helps you answer:</p><p>Which route is slow?<br> Which query is expensive?<br> Which page is failing?<br> Which user action triggers delays?<br> Did the slowdown start after a deployment?<br> Is the AI provider timing out?<br> Is the database overloaded?</p><h3><strong>Production rule</strong></h3><p>Performance optimization starts with visibility.</p><p>Capture a baseline before changing the code. This <a class=\"text-primary hover:underline\" href=\"/blog/add-monitoring-to-ai-generated-app\">monitoring setup for AI-built apps</a> helps distinguish time spent waiting for a database query from time spent waiting for an AI response.</p>"
 		},
 		{
 			"heading": "How to Fix a Slow Cursor-Built App: The Practical Order",
@@ -102,7 +102,7 @@
 		},
 		{
 			"heading": "How VibeToLive Can Help",
-			"html": "<p>If your Cursor-built app is starting to slow down, VibeToLive can help find and fix the real performance bottlenecks before users leave.</p><p>We review the full production path:</p><p>Database queries<br> API routes<br> Frontend rendering<br> Caching strategy<br> AI feature usage<br> File uploads<br> Background jobs<br> Hosting setup<br> Monitoring<br> Deployment flow<br> Security and access rules</p><p>The goal is not just to make the app faster once.</p><p>The goal is to make it stable, scalable, and ready for real users.</p><p><a class=\"text-primary hover:underline\" href=\"https://www.vibetolive.dev/\">VibeToLive</a> helps turn Cursor-built prototypes into production-ready apps that can handle growth with confidence.</p>",
+			"html": "<p>Bring a slow workflow, the size of a typical data set and the last release that felt fast. Our <a class=\"text-primary hover:underline\" href=\"/from-cursor-to-production\">Cursor production review</a> uses that context to prioritize the changes that affect customers.</p>",
 			"images": [
 				"/blog/why-cursor-built-app-slows-down-past-100-users/how-vibetolive-can-help.webp"
 			]

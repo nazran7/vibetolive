@@ -10,7 +10,7 @@ import { defaultLocale } from '@/lib/i18n';
 import { NavLinksList } from '@/lib/navLinksList';
 import { getHrefForLocale, normalizeLocale } from '@/lib/seo/site';
 
-export default function Navbar({ lang = defaultLocale }) {
+export default function Navbar({ lang = defaultLocale, publicPath }) {
 	const pathname = usePathname();
 	const initialLang = normalizeLocale(lang);
 	const [langName, setLangName] = useState(initialLang);
@@ -84,7 +84,7 @@ export default function Navbar({ lang = defaultLocale }) {
 
 			<div className='md:w-1/5 flex items-center justify-end gap-2'>
 				<ThemeToggle />
-				<LangSwitch />
+				<LangSwitch lang={langName} publicPath={publicPath} />
 				<details className='flex md:hidden dropdown dropdown-end'>
 					<summary className='btn btn-ghost p-0'>
 						<MdMenu size={18} />

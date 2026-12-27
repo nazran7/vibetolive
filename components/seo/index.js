@@ -257,7 +257,9 @@ export default function SEOPageComponent({
 				<section className='mx-auto mb-10 max-w-3xl border-y border-base-content/15 px-4 py-8'>
 					<h2 className='mb-3 text-2xl font-bold'>Decide what your app needs before launch</h2>
 					<p className='text-base-content/80'>
-						Start with the <a className='font-semibold text-primary underline' href='/production-readiness-checklist'>production readiness checklist</a>.
+						Start with the <a className='font-semibold text-primary underline' href='/production-readiness-checklist#assessment'>production readiness assessment</a>.
+						If your demo works but still needs a backend, billing and a release plan, see how we{' '}
+						<a className='font-semibold text-primary underline' href='/ai-prototype-to-production'>turn an AI prototype into a production app</a>.
 						If a key workflow is still broken, see what our{' '}
 						<a className='font-semibold text-primary underline' href='/freelancer-to-finish-vibe-coded-app'>app rescue service</a>{' '}
 						covers or <a className='font-semibold text-primary underline' href='/case-studies#vizment'>read the VizMint case study</a>.
